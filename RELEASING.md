@@ -47,7 +47,12 @@ Publishing the GitHub release triggers `.github/workflows/release.yml`, which pu
    - Workflow filename: `release.yml`
    - Environment name: `pypi`
 2. In the GitHub repository settings create an environment named `pypi`.
+3. Mark the repository as ready for publishing:
+   `gh variable set PYPI_TRUSTED_PUBLISHING --body true`
    (Alternatively: `uv build && uv publish` with a PyPI token from your machine.)
+
+The release workflow runs a `preflight` job first; the npm and PyPI jobs are **skipped cleanly**
+until `NPM_TOKEN` (secret) and `PYPI_TRUSTED_PUBLISHING=true` (variable) are configured.
 
 ## Manual publish (if CI is unavailable)
 

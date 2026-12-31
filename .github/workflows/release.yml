@@ -9,9 +9,28 @@ permissions:
   contents: read
 
 jobs:
+  preflight:
+    name: Check publish credentials
+    runs-on: ubuntu-latest
+    outputs:
+      npm_ready: ${{ steps.check.outputs.npm_ready }}
+      pypi_ready: ${{ steps.check.outputs.pypi_ready }}
+    steps:
+      - id: check
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PYPI_TRUSTED_PUBLISHING: ${{ vars.PYPI_TRUSTED_PUBLISHING }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then echo "npm_ready=true" >> "$GITHUB_OUTPUT"; else echo "npm_ready=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "$PYPI_TRUSTED_PUBLISHING" = "true" ]; then echo "pypi_ready=true" >> "$GITHUB_OUTPUT"; else echo "pypi_ready=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Explain skipped jobs
+        run: |
+          echo "npm_ready=${{ steps.check.outputs.npm_ready }} pypi_ready=${{ steps.check.outputs.pypi_ready }}"
+
   npm:
     name: Publish to npm
-    if: github.event_name == 'release'
+    needs: preflight
+    if: needs.preflight.outputs.npm_ready == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -29,7 +48,8 @@ jobs:
 
   pypi:
     name: Publish to PyPI
-    if: github.event_name == 'release'
+    needs: preflight
+    if: needs.preflight.outputs.pypi_ready == 'true'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:

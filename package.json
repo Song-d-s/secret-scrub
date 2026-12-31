@@ -44,7 +44,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test \"test/*.test.js\"",
+    "test": "node --test",
     "bench": "node scripts/bench.mjs",
     "sync-rules": "node scripts/sync-rules.mjs",
     "build-golden": "node scripts/build-golden.mjs",

@@ -1,0 +1,336 @@
+{
+  "name": "secret-scrub built-in rules",
+  "version": "1.0.0",
+  "author": "Badhon EditzX",
+  "license": "MIT",
+  "rules": [
+    {
+      "id": "private-key",
+      "category": "keys",
+      "description": "PEM private key block (RSA, EC, DSA, OpenSSH, PGP, encrypted)",
+      "regex": "-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----[\\s\\S]{40,}?-----END [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----",
+      "flags": "g"
+    },
+    {
+      "id": "anthropic-key",
+      "category": "ai",
+      "description": "Anthropic API key (sk-ant-...)",
+      "regex": "\\bsk-ant-[A-Za-z0-9_-]{20,}",
+      "flags": "g"
+    },
+    {
+      "id": "openrouter-key",
+      "category": "ai",
+      "description": "OpenRouter API key (sk-or-v1-...)",
+      "regex": "\\bsk-or-v1-[A-Za-z0-9]{40,}",
+      "flags": "g"
+    },
+    {
+      "id": "openai-key",
+      "category": "ai",
+      "description": "OpenAI API key (sk-..., sk-proj-..., sk-svcacct-..., sk-admin-...)",
+      "regex": "\\bsk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{20,}",
+      "flags": "g"
+    },
+    {
+      "id": "google-api-key",
+      "category": "ai",
+      "description": "Google API key (AIza...)",
+      "regex": "\\bAIza[0-9A-Za-z_-]{35}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "xai-key",
+      "category": "ai",
+      "description": "xAI API key (xai-...)",
+      "regex": "\\bxai-[A-Za-z0-9]{40,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "groq-key",
+      "category": "ai",
+      "description": "Groq API key (gsk_...)",
+      "regex": "\\bgsk_[A-Za-z0-9]{40,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "huggingface-token",
+      "category": "ai",
+      "description": "Hugging Face access token (hf_...)",
+      "regex": "\\bhf_[A-Za-z0-9]{30,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "perplexity-key",
+      "category": "ai",
+      "description": "Perplexity API key (pplx-...)",
+      "regex": "\\bpplx-[A-Za-z0-9]{40,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "replicate-token",
+      "category": "ai",
+      "description": "Replicate API token (r8_...)",
+      "regex": "\\br8_[A-Za-z0-9]{30,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "github-token",
+      "category": "git",
+      "description": "GitHub token (ghp_, gho_, ghu_, ghs_, ghr_, github_pat_)",
+      "regex": "\\bgh[pousr]_[A-Za-z0-9]{36}\\b|\\bgithub_pat_[A-Za-z0-9_]{22,}",
+      "flags": "g"
+    },
+    {
+      "id": "gitlab-token",
+      "category": "git",
+      "description": "GitLab personal access token (glpat-...)",
+      "regex": "\\bglpat-[A-Za-z0-9_-]{20,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "npm-token",
+      "category": "package",
+      "description": "npm access token (npm_...)",
+      "regex": "\\bnpm_[A-Za-z0-9]{36}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "pypi-token",
+      "category": "package",
+      "description": "PyPI API token (pypi-...)",
+      "regex": "\\bpypi-[A-Za-z0-9_-]{30,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "docker-token",
+      "category": "package",
+      "description": "Docker personal access token (dckr_pat_...)",
+      "regex": "\\bdckr_pat_[A-Za-z0-9_-]{20,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "slack-token",
+      "category": "chat",
+      "description": "Slack token (xoxb-, xoxp-, xoxa-, xoxr-, xapp-)",
+      "regex": "\\bxox[abposr]-[A-Za-z0-9-]{10,}\\b|\\bxapp-\\d-[A-Z0-9-]{10,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "slack-webhook",
+      "category": "webhook",
+      "description": "Slack incoming webhook URL",
+      "regex": "https://hooks\\.slack\\.com/services/[A-Za-z0-9/_-]{20,}",
+      "flags": "g"
+    },
+    {
+      "id": "discord-webhook",
+      "category": "webhook",
+      "description": "Discord webhook URL",
+      "regex": "https://(?:ptb\\.|canary\\.)?discord(?:app)?\\.com/api/webhooks/\\d+/[A-Za-z0-9_-]+",
+      "flags": "g"
+    },
+    {
+      "id": "discord-token",
+      "category": "chat",
+      "description": "Discord bot token",
+      "regex": "\\bmfa\\.[A-Za-z0-9_-]{80,}|\\b[MN][A-Za-z0-9]{23}\\.[A-Za-z0-9_-]{6}\\.[A-Za-z0-9_-]{27,}",
+      "flags": "g"
+    },
+    {
+      "id": "telegram-bot-token",
+      "category": "chat",
+      "description": "Telegram bot token (123456789:AA...)",
+      "regex": "\\b\\d{8,10}:[A-Za-z0-9_-]{35}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "stripe-key",
+      "category": "payments",
+      "description": "Stripe secret, restricted or webhook signing key",
+      "regex": "\\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{20,}\\b|\\bwhsec_[A-Za-z0-9]{24,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "aws-access-key-id",
+      "category": "cloud",
+      "description": "AWS access key ID (AKIA..., ASIA..., ...)",
+      "regex": "\\b(?:AKIA|ASIA|AIDA|AROA|AIPA|ANPA|ANVA)[0-9A-Z]{16}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "aws-secret-access-key",
+      "category": "cloud",
+      "description": "AWS secret access key in key/value context",
+      "regex": "aws.{0,20}?secret.{0,20}?[\\\"']?\\s*[:=]\\s*[\\\"']?([A-Za-z0-9/+=]{40})",
+      "flags": "gi",
+      "group": 1
+    },
+    {
+      "id": "digitalocean-token",
+      "category": "cloud",
+      "description": "DigitalOcean personal access token (dop_v1_...)",
+      "regex": "\\bdop_v1_[a-f0-9]{64}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "netlify-token",
+      "category": "cloud",
+      "description": "Netlify personal access token (nfp_...)",
+      "regex": "\\bnfp_[A-Za-z0-9]{36,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "databricks-token",
+      "category": "cloud",
+      "description": "Databricks personal access token (dapi...)",
+      "regex": "\\bdapi[0-9a-f]{32}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "jwt",
+      "category": "auth",
+      "description": "JSON Web Token (three base64url segments starting with eyJ)",
+      "regex": "\\beyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{5,}",
+      "flags": "g"
+    },
+    {
+      "id": "authorization-header",
+      "category": "http",
+      "description": "Authorization header credential (Bearer, Basic, Token)",
+      "regex": "\\bauthorization[\\\"']?\\s*[:=]\\s*[\\\"']?(?:(?:basic|bearer|token)\\s+)?([A-Za-z0-9._~+/=-]{12,})",
+      "flags": "gi",
+      "group": 1
+    },
+    {
+      "id": "bearer-token",
+      "category": "http",
+      "description": "Bearer token in free text",
+      "regex": "\\bBearer\\s+([A-Za-z0-9._~+/=-]{16,})",
+      "flags": "gi",
+      "group": 1
+    },
+    {
+      "id": "x-api-key-header",
+      "category": "http",
+      "description": "x-api-key header value",
+      "regex": "\\bx-api-key[\\\"']?\\s*[:=]\\s*[\\\"']?([A-Za-z0-9._-]{8,})",
+      "flags": "gi",
+      "group": 1
+    },
+    {
+      "id": "cookie-header",
+      "category": "http",
+      "description": "Cookie or Set-Cookie header value",
+      "regex": "\\b(?:set-)?cookie[\\\"']?\\s*[:=]\\s*[\\\"']?([^\\r\\n\\\"']{8,})",
+      "flags": "gi",
+      "group": 1
+    },
+    {
+      "id": "basic-auth-url",
+      "category": "http",
+      "description": "Password embedded in a URL (scheme://user:password@host)",
+      "regex": "\\b([a-z][a-z0-9+.-]*://[^/\\s:@]+):([^/\\s@]+)@",
+      "flags": "gi",
+      "group": 2
+    },
+    {
+      "id": "sentry-dsn",
+      "category": "http",
+      "description": "Sentry DSN (contains the project key)",
+      "regex": "https://[0-9a-f]{32}@[A-Za-z0-9.-]*sentry\\.io/\\d+",
+      "flags": "g"
+    },
+    {
+      "id": "sendgrid-key",
+      "category": "email",
+      "description": "SendGrid API key (SG....)",
+      "regex": "\\bSG\\.[A-Za-z0-9_-]{22}\\.[A-Za-z0-9_-]{43}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "mailgun-key",
+      "category": "email",
+      "description": "Mailgun API key (key-...)",
+      "regex": "\\bkey-[0-9a-f]{32}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "twilio-key",
+      "category": "telecom",
+      "description": "Twilio API key (SK + 32 hex)",
+      "regex": "\\bSK[0-9a-f]{32}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "linear-key",
+      "category": "saas",
+      "description": "Linear API key (lin_api_...)",
+      "regex": "\\blin_api_[A-Za-z0-9]{40}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "notion-token",
+      "category": "saas",
+      "description": "Notion integration token (ntn_...)",
+      "regex": "\\bntn_[A-Za-z0-9]{40,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "supabase-token",
+      "category": "saas",
+      "description": "Supabase personal access token (sbp_...)",
+      "regex": "\\bsbp_[0-9a-f]{40}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "shopify-token",
+      "category": "saas",
+      "description": "Shopify access token (shpat_, shpss_, shpca_, shppa_)",
+      "regex": "\\b(?:shpat|shpss|shpca|shppa)_[a-fA-F0-9]{32}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "atlassian-token",
+      "category": "saas",
+      "description": "Atlassian API token (ATATT3xFfGF0...)",
+      "regex": "\\bATATT3xFfGF0[A-Za-z0-9_-]{40,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "onepassword-token",
+      "category": "saas",
+      "description": "1Password service account token (ops_eyJ...)",
+      "regex": "\\bops_eyJ[A-Za-z0-9_-]{40,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "grafana-token",
+      "category": "saas",
+      "description": "Grafana cloud access token (glc_...)",
+      "regex": "\\bglc_[A-Za-z0-9]{20,}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "sensitive-kv",
+      "category": "generic",
+      "description": "Value assigned to a secret-like key (password=, token:, api_key=, ...)",
+      "regex": "\\b(?:client[_-]?secret|refresh[_-]?token|access[_-]?token|id[_-]?token|auth[_-]?token|session[_-]?id|passphrase|api[_-]?key|apikey|access[_-]?key|secret[_-]?key|private[_-]?key|password|passwd|secret|token|credentials?)\\b[\\\"']?\\s*[:=]\\s*[\\\"']?([^\\s\\\"'`,;&<>]{6,})",
+      "flags": "gi",
+      "group": 1
+    },
+    {
+      "id": "private-key-partial",
+      "category": "keys",
+      "description": "Truncated PEM private key (BEGIN line without END line)",
+      "regex": "-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----[\\s\\S]{20,}",
+      "flags": "g"
+    },
+    {
+      "id": "generic-entropy",
+      "category": "generic",
+      "type": "entropy",
+      "description": "High-entropy token next to a secret-like keyword (Shannon entropy >= threshold)"
+    }
+  ]
+}

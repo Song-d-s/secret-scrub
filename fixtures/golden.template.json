@@ -1,0 +1,614 @@
+{
+  "note": "Shared parity cases for Node.js and Python. Expand with scripts/lib/golden.mjs (or the Python test helper): {{s:<name>}} -> the secret (stored split in `secrets` so no whole token appears in this file), {{hash:<name>}} -> first 8 hex chars of sha256(secret).",
+  "author": "Badhon EditzX",
+  "secrets": {
+    "gh": [
+      "ghp_Ab12Cd34",
+      "Ef56Gh78Ij90Kl12Mn34Op56Qr78"
+    ],
+    "ant": [
+      "sk-ant-api03",
+      "-An1Bd2Ce3Df4Gh5Ij6Kl7Mn8Op9Qr0St1Uv2Wx3Yz"
+    ],
+    "oai": [
+      "sk-proj-Aa1B",
+      "b2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk1Ll2Mm3Nn4Oo5Pp6"
+    ],
+    "openrouter": [
+      "sk-or-v1-9f8",
+      "e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1a0"
+    ],
+    "jwt": [
+      "eyJhbGciOiJI",
+      "UzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
+    ],
+    "stripe": [
+      "sk_live_4eC3",
+      "9HqLyjWDarjtT1zdp7dc"
+    ],
+    "stripe_rk": [
+      "rk_test_4eC3",
+      "9HqLyjWDarjtT1zdp7dc"
+    ],
+    "sg": [
+      "SG.aBcDeFgHi",
+      "JkLmNoPqRsTuV.aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789AbCdEfG"
+    ],
+    "slack_tok": [
+      "xoxb-1234567",
+      "89012-1234567890123-AbCdEfGhIjKlMnOpQrStUvWx"
+    ],
+    "slack_hook": [
+      "https://hook",
+      "s.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "discord_hook": [
+      "https://disc",
+      "ord.com/api/webhooks/123456789012345678/AbCdEfGhIjKlMnOpQrStUvWxYz1234567890"
+    ],
+    "telegram": [
+      "123456789:AA",
+      "HdqTcvCH1vGWJxfSeofSAs0K5PALDsawx"
+    ],
+    "npm": [
+      "npm_Ab12Cd34",
+      "Ef56Gh78Ij90Kl12Mn34Op56Qr78"
+    ],
+    "groq": [
+      "gsk_Ab12Cd34",
+      "Ef56Gh78Ij90Kl12Mn34Op56Qr78Ab12Cd34"
+    ],
+    "hf": [
+      "hf_Ab12Cd34E",
+      "f56Gh78Ij90Kl12Mn34Op56Qr"
+    ],
+    "notion": [
+      "ntn_Ab12Cd34",
+      "Ef56Gh78Ij90Kl12Mn34Op56Qr78Ab12Cd"
+    ],
+    "sentry": [
+      "https://0123",
+      "456789abcdef0123456789abcdef@o12345.ingest.us.sentry.io/6789"
+    ],
+    "aws_id": [
+      "AKIAIOSFODNN",
+      "7EXAMPLE"
+    ],
+    "aws_secret": [
+      "wJalrXUtnFEM",
+      "I/K7MDENG/bPxRfiCYEXAMPLEKEY"
+    ],
+    "pem": [
+      "-----BEGIN R",
+      "SA PRIVATE KEY-----\nMIIEowIBAAKCAQEAMIIEowIBAAKCAQEAMIIEowIBAAKCAQEA\n-----END RSA PRIVATE KEY-----"
+    ],
+    "entropy": [
+      "Xk9fQ2mZ7pL4",
+      "vR8tW3yB6nJ1cH5sD0aE"
+    ],
+    "kvval": [
+      "hunter2pass",
+      ""
+    ],
+    "jsonval": [
+      "p@ssw0rd123",
+      ""
+    ],
+    "jsonapikey": [
+      "abcdef123456",
+      ""
+    ],
+    "acme1": [
+      "acme_AbCdEfG",
+      "h12345678"
+    ],
+    "acme2": [
+      "acme_ZzYyXxW",
+      "w98765432"
+    ],
+    "basic": [
+      "dXNlcjpwYXNz",
+      "d29yZA=="
+    ],
+    "xkey": [
+      "AbCdEf123456",
+      "7890"
+    ],
+    "cookie": [
+      "session=AbCd",
+      "Ef123456; theme=dark"
+    ],
+    "urlpass": [
+      "sup3rs3cr3t",
+      ""
+    ]
+  },
+  "cases": [
+    {
+      "name": "github-token",
+      "kind": "text",
+      "input": "push failed with token {{s:gh}} (retry)",
+      "expect": {
+        "text": "push failed with token [REDACTED:github-token:{{hash:gh}}] (retry)",
+        "types": [
+          "github-token"
+        ]
+      }
+    },
+    {
+      "name": "anthropic-key",
+      "kind": "text",
+      "input": "ANTHROPIC_API_KEY={{s:ant}}",
+      "expect": {
+        "text": "ANTHROPIC_API_KEY=[REDACTED:anthropic-key:{{hash:ant}}]",
+        "types": [
+          "anthropic-key"
+        ]
+      }
+    },
+    {
+      "name": "openai-key",
+      "kind": "text",
+      "input": "openai key {{s:oai}} set",
+      "expect": {
+        "text": "openai key [REDACTED:openai-key:{{hash:oai}}] set",
+        "types": [
+          "openai-key"
+        ]
+      }
+    },
+    {
+      "name": "openrouter-key",
+      "kind": "text",
+      "input": "router {{s:openrouter}}",
+      "expect": {
+        "text": "router [REDACTED:openrouter-key:{{hash:openrouter}}]",
+        "types": [
+          "openrouter-key"
+        ]
+      }
+    },
+    {
+      "name": "jwt-auth-header",
+      "kind": "text",
+      "input": "Authorization: Bearer {{s:jwt}}",
+      "expect": {
+        "text": "Authorization: Bearer [REDACTED:jwt:{{hash:jwt}}]",
+        "types": [
+          "jwt"
+        ]
+      }
+    },
+    {
+      "name": "authorization-basic",
+      "kind": "text",
+      "input": "Authorization: Basic {{s:basic}}",
+      "expect": {
+        "text": "Authorization: Basic [REDACTED:authorization-header:{{hash:basic}}]",
+        "types": [
+          "authorization-header"
+        ]
+      }
+    },
+    {
+      "name": "bearer-free-text",
+      "kind": "text",
+      "input": "calling api with Bearer {{s:jwt}} now",
+      "expect": {
+        "text": "calling api with Bearer [REDACTED:jwt:{{hash:jwt}}] now",
+        "types": [
+          "jwt"
+        ]
+      }
+    },
+    {
+      "name": "basic-auth-url",
+      "kind": "text",
+      "input": "postgres://app:{{s:urlpass}}@db.example.com:5432/prod",
+      "expect": {
+        "text": "postgres://app:[REDACTED:basic-auth-url:{{hash:urlpass}}]@db.example.com:5432/prod",
+        "types": [
+          "basic-auth-url"
+        ]
+      }
+    },
+    {
+      "name": "sensitive-kv-password",
+      "kind": "text",
+      "input": "password={{s:kvval}} and more",
+      "expect": {
+        "text": "password=[REDACTED:sensitive-kv:{{hash:kvval}}] and more",
+        "types": [
+          "sensitive-kv"
+        ]
+      }
+    },
+    {
+      "name": "sensitive-kv-json-string",
+      "kind": "text",
+      "input": "{\"client_secret\": \"{{s:jsonval}}\"}",
+      "expect": {
+        "text": "{\"client_secret\": \"[REDACTED:sensitive-kv:{{hash:jsonval}}]\"}",
+        "types": [
+          "sensitive-kv"
+        ]
+      }
+    },
+    {
+      "name": "sensitive-kv-url-param",
+      "kind": "text",
+      "input": "https://api.example.com/v1?api_key={{s:xkey}}&page=2",
+      "expect": {
+        "text": "https://api.example.com/v1?api_key=[REDACTED:sensitive-kv:{{hash:xkey}}]&page=2",
+        "types": [
+          "sensitive-kv"
+        ]
+      }
+    },
+    {
+      "name": "x-api-key-header",
+      "kind": "text",
+      "input": "x-api-key: {{s:xkey}}",
+      "expect": {
+        "text": "x-api-key: [REDACTED:x-api-key-header:{{hash:xkey}}]",
+        "types": [
+          "x-api-key-header"
+        ]
+      }
+    },
+    {
+      "name": "cookie-header",
+      "kind": "text",
+      "input": "Cookie: {{s:cookie}}",
+      "expect": {
+        "text": "Cookie: [REDACTED:cookie-header:{{hash:cookie}}]",
+        "types": [
+          "cookie-header"
+        ]
+      }
+    },
+    {
+      "name": "aws-pair",
+      "kind": "text",
+      "input": "{{s:aws_id}} key AWS_SECRET_ACCESS_KEY={{s:aws_secret}}",
+      "expect": {
+        "text": "[REDACTED:aws-access-key-id:{{hash:aws_id}}] key AWS_SECRET_ACCESS_KEY=[REDACTED:aws-secret-access-key:{{hash:aws_secret}}]",
+        "types": [
+          "aws-access-key-id",
+          "aws-secret-access-key"
+        ]
+      }
+    },
+    {
+      "name": "private-key-block",
+      "kind": "text",
+      "input": "{{s:pem}}",
+      "expect": {
+        "text": "[REDACTED:private-key:{{hash:pem}}]",
+        "types": [
+          "private-key"
+        ]
+      }
+    },
+    {
+      "name": "stripe-live",
+      "kind": "text",
+      "input": "stripe {{s:stripe}}",
+      "expect": {
+        "text": "stripe [REDACTED:stripe-key:{{hash:stripe}}]",
+        "types": [
+          "stripe-key"
+        ]
+      }
+    },
+    {
+      "name": "stripe-restricted-test",
+      "kind": "text",
+      "input": "stripe {{s:stripe_rk}}",
+      "expect": {
+        "text": "stripe [REDACTED:stripe-key:{{hash:stripe_rk}}]",
+        "types": [
+          "stripe-key"
+        ]
+      }
+    },
+    {
+      "name": "sendgrid-key",
+      "kind": "text",
+      "input": "mail {{s:sg}}",
+      "expect": {
+        "text": "mail [REDACTED:sendgrid-key:{{hash:sg}}]",
+        "types": [
+          "sendgrid-key"
+        ]
+      }
+    },
+    {
+      "name": "slack-token",
+      "kind": "text",
+      "input": "slack {{s:slack_tok}}",
+      "expect": {
+        "text": "slack [REDACTED:slack-token:{{hash:slack_tok}}]",
+        "types": [
+          "slack-token"
+        ]
+      }
+    },
+    {
+      "name": "slack-webhook",
+      "kind": "text",
+      "input": "hook {{s:slack_hook}}",
+      "expect": {
+        "text": "hook [REDACTED:slack-webhook:{{hash:slack_hook}}]",
+        "types": [
+          "slack-webhook"
+        ]
+      }
+    },
+    {
+      "name": "discord-webhook",
+      "kind": "text",
+      "input": "hook {{s:discord_hook}}",
+      "expect": {
+        "text": "hook [REDACTED:discord-webhook:{{hash:discord_hook}}]",
+        "types": [
+          "discord-webhook"
+        ]
+      }
+    },
+    {
+      "name": "telegram-bot-token",
+      "kind": "text",
+      "input": "bot token {{s:telegram}}",
+      "expect": {
+        "text": "bot token [REDACTED:telegram-bot-token:{{hash:telegram}}]",
+        "types": [
+          "telegram-bot-token"
+        ]
+      }
+    },
+    {
+      "name": "npm-token",
+      "kind": "text",
+      "input": "publish with {{s:npm}}",
+      "expect": {
+        "text": "publish with [REDACTED:npm-token:{{hash:npm}}]",
+        "types": [
+          "npm-token"
+        ]
+      }
+    },
+    {
+      "name": "groq-key",
+      "kind": "text",
+      "input": "groq {{s:groq}}",
+      "expect": {
+        "text": "groq [REDACTED:groq-key:{{hash:groq}}]",
+        "types": [
+          "groq-key"
+        ]
+      }
+    },
+    {
+      "name": "huggingface-token",
+      "kind": "text",
+      "input": "hf {{s:hf}}",
+      "expect": {
+        "text": "hf [REDACTED:huggingface-token:{{hash:hf}}]",
+        "types": [
+          "huggingface-token"
+        ]
+      }
+    },
+    {
+      "name": "notion-token",
+      "kind": "text",
+      "input": "notion {{s:notion}}",
+      "expect": {
+        "text": "notion [REDACTED:notion-token:{{hash:notion}}]",
+        "types": [
+          "notion-token"
+        ]
+      }
+    },
+    {
+      "name": "sentry-dsn",
+      "kind": "text",
+      "input": "dsn {{s:sentry}}",
+      "expect": {
+        "text": "dsn [REDACTED:sentry-dsn:{{hash:sentry}}]",
+        "types": [
+          "sentry-dsn"
+        ]
+      }
+    },
+    {
+      "name": "clean-code-and-ids",
+      "kind": "text",
+      "input": "const token = process.env.API_TOKEN;\nif (password === req.body.password) return;\ncommit 9fceb02d0ae598e95dc970b74767f19372d61af8\nuuid 550e8400-e29b-41d4-a716-446655440000\nvisit https://example.com/docs?page=2&sort=asc\n",
+      "expect": {
+        "text": "const token = process.env.API_TOKEN;\nif (password === req.body.password) return;\ncommit 9fceb02d0ae598e95dc970b74767f19372d61af8\nuuid 550e8400-e29b-41d4-a716-446655440000\nvisit https://example.com/docs?page=2&sort=asc\n",
+        "types": []
+      }
+    },
+    {
+      "name": "mode-hash",
+      "kind": "text",
+      "input": "token {{s:gh}}",
+      "expect": {
+        "text": "token [REDACTED:{{hash:gh}}]",
+        "types": [
+          "github-token"
+        ]
+      },
+      "options": {
+        "mode": "hash"
+      }
+    },
+    {
+      "name": "mode-plain",
+      "kind": "text",
+      "input": "token {{s:gh}}",
+      "expect": {
+        "text": "token [REDACTED]",
+        "types": [
+          "github-token"
+        ]
+      },
+      "options": {
+        "mode": "plain"
+      }
+    },
+    {
+      "name": "mode-mask",
+      "kind": "text",
+      "input": "token {{s:gh}}",
+      "expect": {
+        "text": "token ghp_…78",
+        "types": [
+          "github-token"
+        ]
+      },
+      "options": {
+        "mode": "mask"
+      }
+    },
+    {
+      "name": "placeholder-template",
+      "kind": "text",
+      "input": "token {{s:gh}}",
+      "expect": {
+        "text": "token <secret:github-token:{{hash:gh}}>",
+        "types": [
+          "github-token"
+        ]
+      },
+      "options": {
+        "placeholder": "<secret:{type}:{hash}>"
+      }
+    },
+    {
+      "name": "allowlist-exact",
+      "kind": "text",
+      "input": "token {{s:gh}} ok",
+      "expect": {
+        "text": "token {{s:gh}} ok",
+        "types": []
+      },
+      "options": {
+        "allowlist": [
+          "{{s:gh}}"
+        ]
+      }
+    },
+    {
+      "name": "disable-kv",
+      "kind": "text",
+      "input": "password={{s:kvval}}",
+      "expect": {
+        "text": "password={{s:kvval}}",
+        "types": []
+      },
+      "options": {
+        "disable": [
+          "sensitive-kv"
+        ]
+      }
+    },
+    {
+      "name": "only-github-token",
+      "kind": "text",
+      "input": "gh {{s:gh}} ant {{s:ant}}",
+      "expect": {
+        "text": "gh [REDACTED:github-token:{{hash:gh}}] ant {{s:ant}}",
+        "types": [
+          "github-token"
+        ]
+      },
+      "options": {
+        "only": [
+          "github-token"
+        ]
+      }
+    },
+    {
+      "name": "entropy-context",
+      "kind": "text",
+      "input": "the api key is {{s:entropy}} ok",
+      "expect": {
+        "text": "the api key is [REDACTED:generic-entropy:{{hash:entropy}}] ok",
+        "types": [
+          "generic-entropy"
+        ]
+      }
+    },
+    {
+      "name": "entropy-disabled",
+      "kind": "text",
+      "input": "the api key is {{s:entropy}} ok",
+      "expect": {
+        "text": "the api key is {{s:entropy}} ok",
+        "types": []
+      },
+      "options": {
+        "entropy": false
+      }
+    },
+    {
+      "name": "entropy-uuid-excluded",
+      "kind": "text",
+      "input": "secret id 550e8400-e29b-41d4-a716-446655440000",
+      "expect": {
+        "text": "secret id 550e8400-e29b-41d4-a716-446655440000",
+        "types": []
+      }
+    },
+    {
+      "name": "entropy-hex-sha-excluded",
+      "kind": "text",
+      "input": "sha 9fceb02d0ae598e95dc970b74767f19372d61af8",
+      "expect": {
+        "text": "sha 9fceb02d0ae598e95dc970b74767f19372d61af8",
+        "types": []
+      }
+    },
+    {
+      "name": "custom-rule",
+      "kind": "text",
+      "input": "id {{s:acme1}} and {{s:acme2}}",
+      "expect": {
+        "text": "id [REDACTED:acme-token:{{hash:acme1}}] and [REDACTED:acme-token:{{hash:acme2}}]",
+        "types": [
+          "acme-token",
+          "acme-token"
+        ]
+      },
+      "options": {
+        "rules": [
+          {
+            "id": "acme-token",
+            "description": "Acme test token",
+            "regex": "acme_[A-Za-z0-9]{16}",
+            "flags": "g"
+          }
+        ]
+      }
+    },
+    {
+      "name": "json-top-level",
+      "kind": "json",
+      "input": "{\"password\":\"{{s:jsonval}}\",\"note\":\"hello\"}",
+      "expect": {
+        "text": "{\"password\":\"[REDACTED:sensitive-key:{{hash:jsonval}}]\",\"note\":\"hello\"}"
+      }
+    },
+    {
+      "name": "json-nested",
+      "kind": "json",
+      "input": "{\"nested\":{\"apiKey\":\"{{s:jsonapikey}}\",\"note\":\"leaked {{s:gh}}\"},\"list\":[\"ok\",\"{{s:ant}}\"]}",
+      "expect": {
+        "text": "{\"nested\":{\"apiKey\":\"[REDACTED:sensitive-key:{{hash:jsonapikey}}]\",\"note\":\"leaked [REDACTED:github-token:{{hash:gh}}]\"},\"list\":[\"ok\",\"[REDACTED:anthropic-key:{{hash:ant}}]\"]}"
+      }
+    }
+  ]
+}

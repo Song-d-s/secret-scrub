@@ -1,0 +1,50 @@
+name: Bug report
+description: Something is wrong with secret-scrub
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Never paste real secrets** — use clearly fake, format-valid examples.
+        Security vulnerabilities go through [private reporting](https://github.com/nemesiseditzx/secret-scrub/security/advisories/new), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you run, and what came out?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction (fake secrets only)
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: secret-scrub version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options:
+        - Node.js library
+        - Python library
+        - CLI (Node)
+        - CLI (Python)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system / runtime version
+      placeholder: "Windows 11, Node 22.23.0"

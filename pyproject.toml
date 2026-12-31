@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "secret-scrub"
+version = "1.0.0"
+description = "Zero-dependency secret redaction for logs, errors and telemetry — catches 45+ token formats plus entropy-based generic secrets, streaming-safe, JSON-aware, with a CLI and SARIF output."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Badhon EditzX", email = "270501725+nemesiseditzx@users.noreply.github.com" }]
+keywords = [
+  "secrets",
+  "redaction",
+  "redact",
+  "security",
+  "logging",
+  "telemetry",
+  "sanitize",
+  "sarif",
+  "cli",
+  "zero-dependencies",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security",
+  "Topic :: System :: Logging",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/nemesiseditzx/secret-scrub#readme"
+Repository = "https://github.com/nemesiseditzx/secret-scrub"
+Issues = "https://github.com/nemesiseditzx/secret-scrub/issues"
+Changelog = "https://github.com/nemesiseditzx/secret-scrub/blob/main/CHANGELOG.md"
+
+[project.scripts]
+secret-scrub = "secret_scrub.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/secret_scrub"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "python/secret_scrub",
+  "rules/patterns.json",
+  "README.md",
+  "LICENSE",
+  "CHANGELOG.md",
+  "pyproject.toml",
+]

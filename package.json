@@ -1,0 +1,65 @@
+{
+  "name": "secret-scrub",
+  "version": "1.0.0",
+  "description": "Zero-dependency secret redaction for logs, errors and telemetry \u2014 catches 45+ token formats plus entropy-based generic secrets, streaming-safe, JSON-aware, with a CLI and SARIF output.",
+  "keywords": [
+    "secrets",
+    "redaction",
+    "redact",
+    "scrub",
+    "security",
+    "logging",
+    "telemetry",
+    "pii",
+    "sanitize",
+    "sarif",
+    "cli",
+    "zero-dependencies"
+  ],
+  "author": "Badhon EditzX (https://github.com/nemesiseditzx)",
+  "contributors": [
+    "Badhon EditzX (https://github.com/nemesiseditzx)"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": "./src/index.js",
+    "./rules": "./rules/patterns.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "secret-scrub": "./bin/secret-scrub.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "rules",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "bench": "node scripts/bench.mjs",
+    "sync-rules": "node scripts/sync-rules.mjs",
+    "build-golden": "node scripts/build-golden.mjs",
+    "prepack": "node scripts/sync-rules.mjs --check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nemesiseditzx/secret-scrub.git"
+  },
+  "homepage": "https://github.com/nemesiseditzx/secret-scrub#readme",
+  "bugs": {
+    "url": "https://github.com/nemesiseditzx/secret-scrub/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

@@ -1,0 +1,8 @@
+2026-12-31T04:27:08Z INFO  starting api server port=8080 env=production
+2026-12-31T04:27:09Z DEBUG connecting postgres://app:sup3rs3cr3t@db.internal:5432/prod
+2026-12-31T04:27:10Z INFO  auth header received: Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
+2026-12-31T04:27:11Z WARN  retrying upstream call, attempt=2
+2026-12-31T04:27:12Z ERROR upstream rejected request, token used ghp_Ab12Cd34Ef56Gh78Ij90Kl12Mn34Op56Qr78
+2026-12-31T04:27:13Z DEBUG config loaded ANTHROPIC_API_KEY=sk-ant-api03-An1Bd2Ce3Df4Gh5Ij6Kl7Mn8Op9Qr0St1Uv2Wx3Yz
+2026-12-31T04:27:14Z INFO  request id=550e8400-e29b-41d4-a716-446655440000 completed in 12ms
+2026-12-31T04:27:15Z DEBUG db password=hunter2pass reused from pool
